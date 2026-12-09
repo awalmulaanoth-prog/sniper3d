@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freed Gaming</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&display=swap" rel="stylesheet">
+<script>
+const CONFIG = {
+  nama: "Freed Gaming",
+  channelUrl: "https://www.youtube.com/@freed-r1k?sub_confirmation=1",
+  tujuanUrl: "https://move2link.co/679ca38",
+  cadangan: 10 // detik: kalau tidak terdeteksi kembali, tombol unduh tetap muncul
+};
+</script>
+<style>
+:root{--gold:#d4b36a;--gold2:#8f7433;--tx:#ece7da;--mut:#8d887b}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:grid;place-items:center;padding:22px;color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(70% 45% at 50% 18%,#1d1b16 0%,#0a0a0a 70%)}
+.card{width:100%;max-width:400px;padding:44px 26px 32px;text-align:center;background:linear-gradient(180deg,#141414,#0d0d0d);border:1px solid #d4b36a33;border-radius:30px;box-shadow:0 30px 70px #000c,inset 0 1px 0 #ffffff0d}
+.icon{width:88px;height:88px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#2a2417,#0f0e0b);border:1.5px solid var(--gold);box-shadow:0 0 36px #d4b36a30}
+.icon svg{width:38px;height:38px;stroke:var(--gold);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.icon .open{display:none}
+.unlocked .icon .closed{display:none}
+.unlocked .icon .open{display:block}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:40px;letter-spacing:.5px;color:var(--gold);line-height:1.1}
+.sub{margin-top:12px;color:var(--mut);font-size:15px;line-height:1.5}
+.tag{margin:14px auto 30px;display:flex;align-items:center;justify-content:center;gap:12px;color:#b9a06a;font-size:14px;letter-spacing:.4px}
+.tag::before,.tag::after{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,#d4b36a80)}
+.tag::after{transform:scaleX(-1)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:17px;border:0;border-radius:999px;text-decoration:none;cursor:pointer;font:700 17px system-ui,-apple-system,sans-serif;color:#17130a;background:linear-gradient(110deg,#a98a43,#efd998 50%,#b8984d);box-shadow:0 8px 24px #d4b36a26;transition:transform .15s}
+.btn:active{transform:scale(.97)}
+.btn svg{width:24px;height:24px}
+#go{display:none}
+.unlocked #sub{display:none}
+.unlocked #go{display:flex}
+.note{margin-top:20px;font-size:14px;color:var(--mut);min-height:20px}
+.unlocked .note{color:var(--gold)}
+</style>
+</head>
+<body>
+<main class="card" id="c">
+  <div class="icon">
+    <svg class="closed" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1"/></svg>
+    <svg class="open" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.5-1.9"/><circle cx="12" cy="15.5" r="1"/></svg>
+  </div>
+  <h1 id="nama"></h1>
+  <p class="sub" id="sub-text">Subscribe channel untuk membuka tautan unduhan</p>
+  <p class="tag">Premium &amp; Eksklusif</p>
+
+  <a class="btn" id="sub" href="#" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24"><rect x="1" y="4.5" width="22" height="15" rx="4.5" fill="#17130a"/><path d="M10 9l5 3-5 3z" fill="#e9d08e"/></svg>
+    Subscribe
+  </a>
+  <a class="btn" id="go" href="#">Buka Unduhan</a>
+
+  <p class="note" id="note">Setelah subscribe, kembali ke halaman ini.</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+$("nama").textContent=CONFIG.nama;
+$("sub").href=CONFIG.channelUrl;
+$("go").href=CONFIG.tujuanUrl;
+let klik=false,buka=false;
+function bukaKunci(){
+  if(buka)return;buka=true;
+  $("c").classList.add("unlocked");
+  $("sub-text").textContent="Terima kasih, tautan sudah terbuka";
+  $("note").textContent="Tekan tombol di atas untuk mengunduh.";
+}
+$("sub").addEventListener("click",()=>{
+  klik=true;
+  $("note").textContent="Menunggu kamu kembali...";
+  setTimeout(bukaKunci,CONFIG.cadangan*1000);
+});
+document.addEventListener("visibilitychange",()=>{
+  if(klik&&document.visibilityState==="visible")setTimeout(bukaKunci,800);
+});
+</script>
+</body>
+</html>
